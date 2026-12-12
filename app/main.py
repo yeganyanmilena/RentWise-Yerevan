@@ -27,22 +27,23 @@ st.set_page_config(
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(
-        ROOT / "data" / "deployment_rentals.csv"
-    )
+    with open(
+        ROOT / "data" / "deployment_summary.json"
+    ) as file:
+        return json.load(file)
 
 
 @st.cache_resource
 def load_model():
     return joblib.load(
-        ROOT / "models" / "rentwise_model.joblib"
+        ROOT / "models" / "deployment_model.joblib"
     )
 
 
 @st.cache_data
 def load_metrics():
     with open(
-        ROOT / "docs" / "final_model_metrics.json"
+        ROOT / "docs" / "deployment_model_metrics.json"
     ) as file:
         return json.load(file)
 
@@ -50,11 +51,11 @@ def load_metrics():
 @st.cache_data
 def load_importance():
     return pd.read_csv(
-        ROOT / "docs" / "feature_importance.csv"
+        ROOT / "docs" / "deployment_feature_importance.csv"
     )
 
 
-df = load_data()
+summary = load_data()
 model = load_model()
 metrics = load_metrics()
 importance = load_importance()
@@ -108,18 +109,18 @@ if page == "Price Estimator":
         st.header("Apartment characteristics")
 
         locations = sorted(
-            df["location"].unique().tolist()
+            summary["options"]["location"]
         )
 
         location = st.selectbox(
             "Location",
             locations,
-            index=locations.index("yerevan › arabkir"),
+            index=locations.index("arabkir"),
             format_func=lambda x: x.title()
         )
 
         location_count = int(
-            (df["location"] == location).sum()
+            summary["location_counts"].get(location, 0)
         )
 
         col1, col2, col3 = st.columns(3)
@@ -174,13 +175,13 @@ if page == "Price Estimator":
 
             construction_type = st.selectbox(
                 "Construction type",
-                sorted(df["construction_type"].unique()),
+                sorted(summary["options"]["construction_type"]),
                 format_func=lambda x: x.title()
             )
 
             renovation = st.selectbox(
                 "Renovation",
-                sorted(df["renovation"].unique()),
+                sorted(summary["options"]["renovation"]),
                 format_func=lambda x: x.title()
             )
 
@@ -188,13 +189,13 @@ if page == "Price Estimator":
 
             balcony = st.selectbox(
                 "Balcony",
-                sorted(df["balcony"].unique()),
+                sorted(summary["options"]["balcony"]),
                 format_func=lambda x: x.title()
             )
 
             furniture = st.selectbox(
                 "Furniture",
-                sorted(df["furniture"].unique()),
+                sorted(summary["options"]["furniture"]),
                 format_func=lambda x: x.title()
             )
 
@@ -405,241 +406,156 @@ elif page == "Market Analytics":
     st.title("Rental Market Analytics")
 
     st.write(
-        "Explore historical rental housing listings "
-        "across Yerevan."
+        "Explore aggregated historical rental "
+        "market statistics across Yerevan."
     )
 
     st.caption(
         "Dataset period: November 2022 – January 2023"
     )
 
-    st.subheader("Filters")
+    st.info(
+        "The online version displays aggregated "
+        "statistics instead of individual listings."
+    )
 
-    col1, col2, col3 = st.columns(3)
+    c1, c2, c3, c4 = st.columns(4)
 
-    with col1:
+    c1.metric(
+        "Historical listings",
+        f"{summary['total_records']:,}"
+    )
 
-        selected_rooms = st.multiselect(
-            "Number of rooms",
-            sorted(
-                df["number_of_rooms"]
-                .astype(int)
-                .unique()
-            )
+    c2.metric(
+        "Average rent",
+        f"{summary['average_rent']:,.0f} AMD"
+    )
+
+    c3.metric(
+        "Median rent",
+        f"{summary['median_rent']:,.0f} AMD"
+    )
+
+    c4.metric(
+        "Average area",
+        f"{summary['average_area']:.1f} m²"
+    )
+
+    st.divider()
+
+    def aggregate(column):
+        keys = {
+            "number_of_rooms": "rooms_statistics",
+            "renovation": "renovation_statistics",
+            "location": "location_statistics"
+        }
+
+        return pd.DataFrame(summary[keys[column]])
+
+    c1, c2 = st.columns(2)
+
+    with c1:
+
+        st.subheader("Rental price distribution")
+
+        distribution = pd.DataFrame(
+            summary["price_distribution"]
         )
 
-    with col2:
-
-        selected_renovation = st.multiselect(
-            "Renovation",
-            sorted(df["renovation"].unique()),
-            format_func=lambda x: x.title()
+        fig = px.bar(
+            distribution,
+            x="price_band",
+            y="listings",
+            labels={
+                "price_band": "Rent band (AMD)",
+                "listings": "Listings"
+            }
         )
 
-    with col3:
+        st.plotly_chart(fig)
 
-        selected_location = st.multiselect(
-            "Location",
-            sorted(df["location"].unique()),
-            format_func=lambda x: x.title()
+    with c2:
+
+        st.subheader("Floor area vs rental price")
+
+        area_stats = pd.DataFrame(
+            summary["area_statistics"]
         )
 
-    filtered = df.copy()
-
-    if selected_rooms:
-        filtered = filtered[
-            filtered["number_of_rooms"].isin(
-                selected_rooms
-            )
-        ]
-
-    if selected_renovation:
-        filtered = filtered[
-            filtered["renovation"].isin(
-                selected_renovation
-            )
-        ]
-
-    if selected_location:
-        filtered = filtered[
-            filtered["location"].isin(
-                selected_location
-            )
-        ]
-
-    if filtered.empty:
-
-        st.warning(
-            "No listings match the selected filters."
+        fig = px.line(
+            area_stats,
+            x="area_band",
+            y="average_price",
+            markers=True,
+            labels={
+                "area_band": "Floor area band (m²)",
+                "average_price": "Average rent (AMD)"
+            }
         )
 
-    else:
+        st.plotly_chart(fig)
 
-        st.divider()
+    c1, c2 = st.columns(2)
 
-        c1, c2, c3, c4 = st.columns(4)
+    with c1:
 
-        c1.metric(
-            "Historical listings",
-            f"{len(filtered):,}"
+        st.subheader("Rental price by rooms")
+
+        fig = px.bar(
+            aggregate("number_of_rooms"),
+            x="number_of_rooms",
+            y="median_price",
+            labels={
+                "number_of_rooms": "Rooms",
+                "median_price": "Median rent (AMD)"
+            }
         )
 
-        c2.metric(
-            "Average rent",
-            f"{filtered['price'].mean():,.0f} AMD"
+        st.plotly_chart(fig)
+
+    with c2:
+
+        st.subheader("Rental price by renovation")
+
+        fig = px.bar(
+            aggregate("renovation"),
+            x="median_price",
+            y="renovation",
+            orientation="h",
+            labels={
+                "median_price": "Median rent (AMD)",
+                "renovation": "Renovation"
+            }
         )
 
-        c3.metric(
-            "Median rent",
-            f"{filtered['price'].median():,.0f} AMD"
-        )
+        st.plotly_chart(fig)
 
-        c4.metric(
-            "Average area",
-            f"{filtered['floor_area'].mean():.1f} m²"
-        )
+    st.subheader("Rental prices by district")
 
-        st.divider()
+    location_stats = aggregate("location")
 
-        c1, c2 = st.columns(2)
+    location_stats = location_stats[
+        location_stats["location"] != "unknown"
+    ]
 
-        with c1:
+    fig = px.bar(
+        location_stats.sort_values("median_price"),
+        x="median_price",
+        y="location",
+        orientation="h",
+        labels={
+            "median_price": "Median rent (AMD)",
+            "location": "District"
+        }
+    )
 
-            st.subheader("Rental price distribution")
+    st.plotly_chart(fig)
 
-            fig = px.histogram(
-                filtered,
-                x="price",
-                nbins=60,
-                labels={"price": "Monthly rent (AMD)"},
-                color_discrete_sequence=["#2563EB"]
-            )
+    st.caption(
+        "Only groups containing at least 10 historical "
+        "observations are displayed."
+    )
 
-            st.plotly_chart(
-                fig
-            )
-
-        with c2:
-
-            st.subheader("Floor area vs rental price")
-
-            fig = px.scatter(
-                filtered,
-                x="floor_area",
-                y="price",
-                opacity=0.4,
-                labels={
-                    "floor_area": "Floor area (m²)",
-                    "price": "Monthly rent (AMD)"
-                },
-                color_discrete_sequence=["#2563EB"]
-            )
-
-            st.plotly_chart(
-                fig
-            )
-
-        c1, c2 = st.columns(2)
-
-        with c1:
-
-            st.subheader("Rental price by rooms")
-
-            fig = px.box(
-                filtered,
-                x="number_of_rooms",
-                y="price",
-                points=False,
-                labels={
-                    "number_of_rooms": "Rooms",
-                    "price": "Monthly rent (AMD)"
-                },
-                color_discrete_sequence=["#2563EB"]
-            )
-
-            st.plotly_chart(
-                fig
-            )
-
-        with c2:
-
-            st.subheader("Rental price by renovation")
-
-            renovation_stats = (
-                filtered.groupby("renovation")["price"]
-                .median()
-                .sort_values()
-                .reset_index()
-            )
-
-            fig = px.bar(
-                renovation_stats,
-                x="price",
-                y="renovation",
-                orientation="h",
-                labels={
-                    "price": "Median rent (AMD)",
-                    "renovation": "Renovation"
-                },
-                color_discrete_sequence=["#2563EB"]
-            )
-
-            st.plotly_chart(
-                fig
-            )
-
-        st.subheader("Rental prices by location")
-
-        location_stats = (
-            filtered.groupby("location")
-            .agg(
-                listings=("price", "count"),
-                median_price=("price", "median"),
-                average_price=("price", "mean")
-            )
-            .reset_index()
-        )
-
-        location_stats = location_stats[
-            location_stats["listings"] >= 10
-        ]
-
-        location_stats = (
-            location_stats
-            .sort_values("listings", ascending=False)
-            .head(15)
-        )
-
-        if not location_stats.empty:
-
-            fig = px.bar(
-                location_stats,
-                x="median_price",
-                y="location",
-                orientation="h",
-                hover_data=["listings", "average_price"],
-                labels={
-                    "median_price": "Median rent (AMD)",
-                    "location": "Location"
-                },
-                color_discrete_sequence=["#2563EB"]
-            )
-
-            st.plotly_chart(
-                fig
-            )
-
-            st.caption(
-                "Up to 15 most represented locations "
-                "with at least 10 matching listings."
-            )
-
-        else:
-
-            st.info(
-                "Insufficient observations for "
-                "location-level comparison."
-            )
 
 # ==========================================
 # METHODOLOGY
@@ -673,7 +589,7 @@ elif page == "Methodology":
     )
 
     st.write(
-        f"Final dataset: {len(df):,} cleaned "
+        f"Final dataset: {summary['total_records']:,} cleaned "
         "monthly rental observations in AMD."
     )
 
@@ -685,8 +601,10 @@ elif page == "Methodology":
     )
 
     st.write(
-        "The model was selected using five-fold "
-        "grouped cross-validation on the training set."
+        "Ridge Regression was selected during the original "
+        "research phase using grouped cross-validation. "
+        "The deployment model was retrained using "
+        "district-level location information."
     )
 
     c1, c2, c3 = st.columns(3)
@@ -706,7 +624,7 @@ elif page == "Methodology":
         f"{metrics['r2']:.4f}"
     )
 
-    st.subheader("Model comparison")
+    st.subheader("Original research model comparison")
 
     comparison = pd.read_csv(
         ROOT / "docs" / "model_comparison.csv"
@@ -719,8 +637,9 @@ elif page == "Methodology":
     )
 
     st.caption(
-        "Average five-fold grouped "
-        "cross-validation results."
+        "Original research results from five-fold grouped "
+        "cross-validation. These are not deployment "
+        "model evaluation results."
     )
 
     st.subheader("Feature importance")
@@ -761,10 +680,12 @@ elif page == "Methodology":
 - Predictions do not represent current rental prices.
 - Advertised rents may differ from actual agreed rents.
 - Only monthly listings priced in AMD were retained.
-- Some locations have limited historical observations.
+- Detailed addresses are replaced with district-level information.
+- Most observations have an unknown district.
+- Reduced geographical detail decreases predictive accuracy.
 - Missing or inconsistent property characteristics may affect predictions.
 - The evaluation holdout was previously inspected.
-- Ridge Regression only marginally outperformed Linear Regression in cross-validation.
+- In the original research, Ridge Regression only marginally outperformed Linear Regression in cross-validation.
 - The model does not establish a legally or economically definitive fair price.
     """)
 

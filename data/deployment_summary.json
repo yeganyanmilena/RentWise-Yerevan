@@ -1,0 +1,323 @@
+{
+    "total_records": 13218,
+    "average_rent": 364541.60985020426,
+    "median_rent": 350000.0,
+    "average_area": 66.19503707066121,
+    "options": {
+        "location": [
+            "ajapnyak",
+            "arabkir",
+            "avan",
+            "davitashen",
+            "erebuni",
+            "kanaker-zeytun",
+            "kentron",
+            "malatia-sebastia",
+            "nor nork",
+            "nork-marash",
+            "nubarashen",
+            "shengavit",
+            "unknown"
+        ],
+        "construction_type": [
+            "bricks",
+            "cassette",
+            "monolith",
+            "panels",
+            "stone",
+            "wooden"
+        ],
+        "renovation": [
+            "cosmetic renovation",
+            "designer renovation",
+            "euro renovation",
+            "major renovation",
+            "no renovation",
+            "old renovation",
+            "partial renovation"
+        ],
+        "balcony": [
+            "closed balcony",
+            "multiple balconies",
+            "not available",
+            "open balcony",
+            "unknown"
+        ],
+        "furniture": [
+            "available",
+            "by agreement",
+            "not available",
+            "partial furniture",
+            "unknown"
+        ]
+    },
+    "location_counts": {
+        "unknown": 11760,
+        "kentron": 246,
+        "arabkir": 232,
+        "malatia-sebastia": 231,
+        "ajapnyak": 156,
+        "shengavit": 149,
+        "nor nork": 142,
+        "davitashen": 79,
+        "kanaker-zeytun": 77,
+        "avan": 71,
+        "erebuni": 65
+    },
+    "price_distribution": [
+        {
+            "price_band": 0.0,
+            "listings": 10
+        },
+        {
+            "price_band": 50000.0,
+            "listings": 63
+        },
+        {
+            "price_band": 100000.0,
+            "listings": 144
+        },
+        {
+            "price_band": 150000.0,
+            "listings": 720
+        },
+        {
+            "price_band": 200000.0,
+            "listings": 1235
+        },
+        {
+            "price_band": 250000.0,
+            "listings": 2014
+        },
+        {
+            "price_band": 300000.0,
+            "listings": 2023
+        },
+        {
+            "price_band": 350000.0,
+            "listings": 2025
+        },
+        {
+            "price_band": 400000.0,
+            "listings": 1615
+        },
+        {
+            "price_band": 450000.0,
+            "listings": 1052
+        },
+        {
+            "price_band": 500000.0,
+            "listings": 808
+        },
+        {
+            "price_band": 550000.0,
+            "listings": 409
+        },
+        {
+            "price_band": 600000.0,
+            "listings": 450
+        },
+        {
+            "price_band": 650000.0,
+            "listings": 168
+        },
+        {
+            "price_band": 700000.0,
+            "listings": 169
+        },
+        {
+            "price_band": 750000.0,
+            "listings": 98
+        },
+        {
+            "price_band": 800000.0,
+            "listings": 95
+        },
+        {
+            "price_band": 850000.0,
+            "listings": 34
+        },
+        {
+            "price_band": 900000.0,
+            "listings": 21
+        },
+        {
+            "price_band": 1000000.0,
+            "listings": 35
+        }
+    ],
+    "area_statistics": [
+        {
+            "area_band": 0.0,
+            "listings": 22,
+            "average_price": 345136.36363636365
+        },
+        {
+            "area_band": 20.0,
+            "listings": 914,
+            "average_price": 265349.01531728666
+        },
+        {
+            "area_band": 40.0,
+            "listings": 4421,
+            "average_price": 332555.98280931916
+        },
+        {
+            "area_band": 60.0,
+            "listings": 4514,
+            "average_price": 362998.44904740807
+        },
+        {
+            "area_band": 80.0,
+            "listings": 2231,
+            "average_price": 395423.12864186463
+        },
+        {
+            "area_band": 100.0,
+            "listings": 785,
+            "average_price": 469248.4076433121
+        },
+        {
+            "area_band": 120.0,
+            "listings": 202,
+            "average_price": 571287.1287128713
+        },
+        {
+            "area_band": 140.0,
+            "listings": 72,
+            "average_price": 617986.1111111111
+        },
+        {
+            "area_band": 160.0,
+            "listings": 27,
+            "average_price": 756481.4814814815
+        },
+        {
+            "area_band": 200.0,
+            "listings": 10,
+            "average_price": 622500.0
+        }
+    ],
+    "rooms_statistics": [
+        {
+            "number_of_rooms": 1.0,
+            "listings": 1617,
+            "median_price": 250000.0
+        },
+        {
+            "number_of_rooms": 2.0,
+            "listings": 6341,
+            "median_price": 350000.0
+        },
+        {
+            "number_of_rooms": 3.0,
+            "listings": 4524,
+            "median_price": 350000.0
+        },
+        {
+            "number_of_rooms": 4.0,
+            "listings": 667,
+            "median_price": 400000.0
+        },
+        {
+            "number_of_rooms": 5.0,
+            "listings": 59,
+            "median_price": 500000.0
+        }
+    ],
+    "renovation_statistics": [
+        {
+            "renovation": "cosmetic renovation",
+            "listings": 1804,
+            "median_price": 250000.0
+        },
+        {
+            "renovation": "designer renovation",
+            "listings": 1833,
+            "median_price": 450000.0
+        },
+        {
+            "renovation": "euro renovation",
+            "listings": 3695,
+            "median_price": 350000.0
+        },
+        {
+            "renovation": "major renovation",
+            "listings": 5028,
+            "median_price": 350000.0
+        },
+        {
+            "renovation": "no renovation",
+            "listings": 25,
+            "median_price": 180000.0
+        },
+        {
+            "renovation": "old renovation",
+            "listings": 434,
+            "median_price": 200000.0
+        },
+        {
+            "renovation": "partial renovation",
+            "listings": 399,
+            "median_price": 250000.0
+        }
+    ],
+    "location_statistics": [
+        {
+            "location": "ajapnyak",
+            "listings": 156,
+            "median_price": 250000.0
+        },
+        {
+            "location": "arabkir",
+            "listings": 232,
+            "median_price": 350000.0
+        },
+        {
+            "location": "avan",
+            "listings": 71,
+            "median_price": 300000.0
+        },
+        {
+            "location": "davitashen",
+            "listings": 79,
+            "median_price": 350000.0
+        },
+        {
+            "location": "erebuni",
+            "listings": 65,
+            "median_price": 260000.0
+        },
+        {
+            "location": "kanaker-zeytun",
+            "listings": 77,
+            "median_price": 340000.0
+        },
+        {
+            "location": "kentron",
+            "listings": 246,
+            "median_price": 450000.0
+        },
+        {
+            "location": "malatia-sebastia",
+            "listings": 231,
+            "median_price": 270000.0
+        },
+        {
+            "location": "nor nork",
+            "listings": 142,
+            "median_price": 250000.0
+        },
+        {
+            "location": "shengavit",
+            "listings": 149,
+            "median_price": 300000.0
+        },
+        {
+            "location": "unknown",
+            "listings": 11760,
+            "median_price": 350000.0
+        }
+    ],
+    "data_notice": "Aggregated from Real Estate Data Armenia; CDLA-Sharing-1.0; see data/DATA_LICENSE.md"
+}
