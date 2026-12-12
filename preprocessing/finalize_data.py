@@ -41,6 +41,17 @@ df["district"] = df["address"].str.extract(
 
 df["district"] = df["district"].fillna("unknown")
 
+
+# Geographical validation
+yerevan_mask = df["address"].str.contains(
+    r"yerevan|երևան|երեւան|ереван",
+    case=False,
+    na=False
+)
+
+df = df.loc[yerevan_mask].copy()
+
+print("After geographical validation:", len(df))
 # 4. Reset dataset index
 df = df.reset_index(drop=True)
 
