@@ -55,7 +55,13 @@ print("After geographical validation:", len(df))
 # 4. Reset dataset index
 df = df.reset_index(drop=True)
 
-# 5. Save final dataset
+# 5. Add dataset modification and licensing notice
+df["data_notice"] = (
+    "Modified by RentWise Yerevan from Real Estate Data Armenia; "
+    "CDLA-Sharing-1.0; see data/DATA_LICENSE.md"
+)
+
+# 6. Save final dataset
 df.to_csv(OUTPUT_PATH, index=False)
 
 print("\n===== FINAL DATASET =====")
