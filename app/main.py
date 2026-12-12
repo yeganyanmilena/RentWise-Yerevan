@@ -28,7 +28,7 @@ st.set_page_config(
 @st.cache_data
 def load_data():
     return pd.read_csv(
-        ROOT / "data" / "final_rentals.csv"
+        ROOT / "data" / "deployment_rentals.csv"
     )
 
 
@@ -363,8 +363,7 @@ if page == "Price Estimator":
                     )
 
                     st.plotly_chart(
-                        fig,
-                        width="stretch"
+                        fig
                     )
 
                     if abs(difference) <= metrics["mae"]:
@@ -517,8 +516,7 @@ elif page == "Market Analytics":
             )
 
             st.plotly_chart(
-                fig,
-                width="stretch"
+                fig
             )
 
         with c2:
@@ -538,8 +536,7 @@ elif page == "Market Analytics":
             )
 
             st.plotly_chart(
-                fig,
-                width="stretch"
+                fig
             )
 
         c1, c2 = st.columns(2)
@@ -561,8 +558,7 @@ elif page == "Market Analytics":
             )
 
             st.plotly_chart(
-                fig,
-                width="stretch"
+                fig
             )
 
         with c2:
@@ -589,8 +585,7 @@ elif page == "Market Analytics":
             )
 
             st.plotly_chart(
-                fig,
-                width="stretch"
+                fig
             )
 
         st.subheader("Rental prices by location")
@@ -631,8 +626,7 @@ elif page == "Market Analytics":
             )
 
             st.plotly_chart(
-                fig,
-                width="stretch"
+                fig
             )
 
             st.caption(
@@ -752,8 +746,7 @@ elif page == "Methodology":
     )
 
     st.plotly_chart(
-        fig,
-        width="stretch"
+        fig
     )
 
     st.caption(
