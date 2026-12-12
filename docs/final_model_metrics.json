@@ -1,0 +1,12 @@
+{
+    "model": "Ridge Regression",
+    "alpha": 10,
+    "training_records": 10567,
+    "testing_records": 2651,
+    "mae": 78635.787940009,
+    "rmse": 107800.86621934462,
+    "r2": 0.44878298207263956,
+    "median_absolute_error": 60415.283396466286,
+    "data_period": "November 2022 - January 2023",
+    "evaluation": "Previously inspected grouped holdout"
+}
