@@ -222,3 +222,11 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 data/*.csv
+# macOS system files
+.DS_Store
+
+# Local exploratory reports
+docs/data_profile.txt
+
+# Generated model artifacts
+models/*.joblib
