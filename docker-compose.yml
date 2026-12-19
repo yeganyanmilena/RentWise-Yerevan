@@ -1,0 +1,24 @@
+# docker compose up --build
+#   api        http://localhost:8000/docs     REST API (Swagger UI)
+#   ui         http://localhost:8501          Streamlit dashboard
+#   scheduler  in-process cron (APScheduler)  weekly harvest / daily expire / optional retrain
+x-common: &common
+  build: .
+  volumes: ["./data:/app/data", "./models:/app/models", "./logs:/app/logs"]
+  environment:
+    RENTWISE_API_KEY: ${RENTWISE_API_KEY:-}
+    RENTWISE_SOURCE: ${RENTWISE_SOURCE:-html}
+    RENTWISE_SOURCE_URL: ${RENTWISE_SOURCE_URL:-}
+    RENTWISE_UA: ${RENTWISE_UA:-RentWiseBot/2.0 (academic project)}
+services:
+  api:
+    <<: *common
+    ports: ["8000:8000"]
+  ui:
+    <<: *common
+    command: ["streamlit", "run", "app/main.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    ports: ["8501:8501"]
+  scheduler:
+    profiles: ["live"]
+    <<: *common
+    command: ["python", "-m", "rentwise.scheduler"]

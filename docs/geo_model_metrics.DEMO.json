@@ -1,0 +1,174 @@
+{
+  "ridge_legacy_no_geo": {
+    "cv": {
+      "mae": 53936.28550486885,
+      "rmse": 85379.05384753639,
+      "r2": 0.683737881271564,
+      "median_ae": 37544.19148858276,
+      "mape": 0.15839773510252372
+    },
+    "test": {
+      "mae": 53259.516543462756,
+      "rmse": 99264.73619900816,
+      "r2": 0.5720678704488793,
+      "median_ae": 36456.98631310745,
+      "mape": 0.1540568280237421
+    }
+  },
+  "ridge_geo": {
+    "cv": {
+      "mae": 49748.09578366692,
+      "rmse": 79188.14818325061,
+      "r2": 0.7279398865709428,
+      "median_ae": 35141.12740388105,
+      "mape": 0.14668676414759813
+    },
+    "test": {
+      "mae": 49829.810277558994,
+      "rmse": 88675.9253274072,
+      "r2": 0.6584955497916772,
+      "median_ae": 36265.15479564597,
+      "mape": 0.14558946152400984
+    }
+  },
+  "hist_gradient_boosting_geo": {
+    "cv": {
+      "mae": 45932.085809794866,
+      "rmse": 63807.44299451017,
+      "r2": 0.8233607618635849,
+      "median_ae": 34072.19253152952,
+      "mape": 0.13716703857133497
+    },
+    "test": {
+      "mae": 44593.197392426104,
+      "rmse": 60672.080051224686,
+      "r2": 0.8401315817311145,
+      "median_ae": 34271.194283929595,
+      "mape": 0.13522154660964117
+    }
+  },
+  "uncertainty": {
+    "nominal_coverage": 0.9,
+    "empirical_test_coverage": 0.9125728559533722,
+    "conformal_q": 1.665600363000218,
+    "sigma_global_log": 0.1695034092296589,
+    "sigma_local_min": 0.13383390948442594,
+    "sigma_local_max": 0.20124547516902314,
+    "z_std_on_test": 0.9914004250552574,
+    "share_abs_z_gt_2_on_test": 0.035803497085761866
+  },
+  "permutation_importance": [
+    {
+      "feature": "floor_area",
+      "importance": 0.2518791299234577,
+      "std": 0.01067587869001442
+    },
+    {
+      "feature": "renovation",
+      "importance": 0.06174259725875677,
+      "std": 0.001261224000893807
+    },
+    {
+      "feature": "dist_centre_km",
+      "importance": 0.044855405672149164,
+      "std": 0.004151938344993588
+    },
+    {
+      "feature": "construction_type",
+      "importance": 0.013117752964484048,
+      "std": 0.0007088974802414743
+    },
+    {
+      "feature": "dist_metro_km",
+      "importance": 0.00535129408201101,
+      "std": 0.0012462437135148368
+    },
+    {
+      "feature": "furniture",
+      "importance": 0.005113477230086793,
+      "std": 0.001068765374069636
+    },
+    {
+      "feature": "new_construction",
+      "importance": 0.0034994621618182563,
+      "std": 0.0005952936125534833
+    },
+    {
+      "feature": "tier_rank",
+      "importance": 0.0023869233488395592,
+      "std": 0.0007687433723851589
+    },
+    {
+      "feature": "ceiling_height",
+      "importance": 0.001042844335138432,
+      "std": 0.00016346991540512864
+    },
+    {
+      "feature": "elevator",
+      "importance": 0.000968864348962667,
+      "std": 0.00026284205977229736
+    },
+    {
+      "feature": "n_university_2km",
+      "importance": 0.0009018510185285989,
+      "std": 0.00019435975149181416
+    },
+    {
+      "feature": "dist_university_km",
+      "importance": 0.000827312600886776,
+      "std": 0.0003306506497190367
+    },
+    {
+      "feature": "floors_in_the_building",
+      "importance": 0.0005645979278951829,
+      "std": 0.0005106293605499527
+    },
+    {
+      "feature": "floor",
+      "importance": 0.0005274476516029025,
+      "std": 0.0005549042495310893
+    },
+    {
+      "feature": "geo_district",
+      "importance": 0.00036329222708271215,
+      "std": 0.00021814998227268878
+    },
+    {
+      "feature": "balcony",
+      "importance": 0.00012763445886874726,
+      "std": 0.0002120347441936227
+    },
+    {
+      "feature": "n_metro_1km",
+      "importance": 7.13978819829153e-05,
+      "std": 0.00012168435710865368
+    },
+    {
+      "feature": "number_of_bathrooms",
+      "importance": 2.210992434491521e-05,
+      "std": 0.0002205911459316435
+    },
+    {
+      "feature": "number_of_rooms",
+      "importance": -8.098682483286268e-05,
+      "std": 0.0001951503050048204
+    }
+  ],
+  "selected": "hist_gradient_boosting_geo",
+  "n_rows": 6000,
+  "n_train": 4799,
+  "n_test": 1201,
+  "resolution": "point",
+  "geo_coverage": 1.0,
+  "data_source": "synthetic-demo",
+  "tier_baseline_ppm2": {
+    "0": 4111.570247933884,
+    "1": 4512.372634643377,
+    "2": 5582.142146693569,
+    "3": 6486.09047468133
+  },
+  "trained_at": "2026-12-19T09:58:24Z",
+  "poi_precision": "approximate",
+  "model_version": 2,
+  "note": "Metrics computed on SYNTHETIC data - validates the logic only, not real accuracy."
+}

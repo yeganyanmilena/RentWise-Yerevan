@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "precision": "approximate",
+    "note": "PLACEHOLDER coordinates entered from memory, accuracy roughly +-300-1000 m. Run `python scripts/refresh_poi_from_osm.py` (needs internet) to replace them with OpenStreetMap data; that sets precision to 'osm'. Republic Square is the most reliable value.",
+    "centre_definition": "Republic Square (Hanrapetutyun Hraparak)"
+  },
+  "centre": {"id": "republic_square", "name": "Republic Square", "lat": 40.1776, "lon": 44.5126},
+  "districts": [
+    {"id": "kentron", "name": "Kentron", "lat": 40.1792, "lon": 44.5126,
+     "aliases": ["kentron", "kentron district", "center", "centre", "city center", "city centre", "կենտրոն", "кентрон", "центр"]},
+    {"id": "arabkir", "name": "Arabkir", "lat": 40.2000, "lon": 44.5050,
+     "aliases": ["arabkir", "արաբկիր", "арабкир"]},
+    {"id": "ajapnyak", "name": "Ajapnyak", "lat": 40.1980, "lon": 44.4700,
+     "aliases": ["ajapnyak", "adjapnyak", "աջափնյակ", "аджапняк"]},
+    {"id": "avan", "name": "Avan", "lat": 40.2150, "lon": 44.5750,
+     "aliases": ["avan", "ավան", "аван"]},
+    {"id": "davtashen", "name": "Davtashen", "lat": 40.2230, "lon": 44.4900,
+     "aliases": ["davtashen", "դավթաշեն", "давташен"]},
+    {"id": "erebuni", "name": "Erebuni", "lat": 40.1380, "lon": 44.5530,
+     "aliases": ["erebuni", "էրեբունի", "эребуни"]},
+    {"id": "kanaker_zeytun", "name": "Kanaker-Zeytun", "lat": 40.2090, "lon": 44.5300,
+     "aliases": ["kanaker zeytun", "kanaker", "zeytun", "քանաքեռ զեյթուն", "канакер зейтун", "канакер"]},
+    {"id": "malatia_sebastia", "name": "Malatia-Sebastia", "lat": 40.1720, "lon": 44.4600,
+     "aliases": ["malatia sebastia", "malatia", "sebastia", "մալաթիա սեբաստիա", "малатия себастия", "малатия"]},
+    {"id": "nor_nork", "name": "Nor Nork", "lat": 40.2000, "lon": 44.5830,
+     "aliases": ["nor nork", "նոր նորք", "нор норк"]},
+    {"id": "nork_marash", "name": "Nork-Marash", "lat": 40.1930, "lon": 44.5600,
+     "aliases": ["nork marash", "nork", "marash", "նորք մարաշ", "նորք", "норк мараш", "норк"]},
+    {"id": "nubarashen", "name": "Nubarashen", "lat": 40.0950, "lon": 44.5930,
+     "aliases": ["nubarashen", "նուբարաշեն", "нубарашен"]},
+    {"id": "shengavit", "name": "Shengavit", "lat": 40.1560, "lon": 44.4850,
+     "aliases": ["shengavit", "շենգավիթ", "шенгавит"]}
+  ],
+  "metro": [
+    {"id": "barekamutyun", "name": "Barekamutyun", "lat": 40.2058, "lon": 44.5155},
+    {"id": "marshal_baghramyan", "name": "Marshal Baghramyan", "lat": 40.1931, "lon": 44.5047},
+    {"id": "yeritasardakan", "name": "Yeritasardakan", "lat": 40.1850, "lon": 44.5105},
+    {"id": "hanrapetutyun", "name": "Hanrapetutyun Square", "lat": 40.1782, "lon": 44.5134},
+    {"id": "zoravar_andranik", "name": "Zoravar Andranik", "lat": 40.1700, "lon": 44.5040},
+    {"id": "sasuntsi_davit", "name": "Sasuntsi Davit", "lat": 40.1540, "lon": 44.5000},
+    {"id": "gortsaranayin", "name": "Gortsaranayin", "lat": 40.1470, "lon": 44.4900},
+    {"id": "shengavit", "name": "Shengavit", "lat": 40.1440, "lon": 44.4830},
+    {"id": "garegin_nzhdeh", "name": "Garegin Nzhdeh Square", "lat": 40.1410, "lon": 44.4780},
+    {"id": "charbakh", "name": "Charbakh", "lat": 40.1600, "lon": 44.4520}
+  ],
+  "universities": [
+    {"id": "ysu", "name": "Yerevan State University", "lat": 40.1860, "lon": 44.5250},
+    {"id": "npua", "name": "National Polytechnic University of Armenia", "lat": 40.1925, "lon": 44.5150},
+    {"id": "aua", "name": "American University of Armenia", "lat": 40.1925, "lon": 44.5105},
+    {"id": "ufar", "name": "French University of Armenia (UFAR)", "lat": 40.1725, "lon": 44.5160},
+    {"id": "ysmu", "name": "Yerevan State Medical University", "lat": 40.1832, "lon": 44.5210},
+    {"id": "brusov", "name": "Brusov State University", "lat": 40.1900, "lon": 44.5250}
+  ]
+}

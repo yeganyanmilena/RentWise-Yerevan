@@ -1,10 +1,75 @@
-# RentWise Yerevan
+# RentWise Yerevan — v2
 
-## Algorithmic Rental Housing Market Fair-Price Estimator
+**Algorithmic Rental Housing Market Fair-Price Estimator** · UFAR S5, 2026–2027
 
-French University of Armenia (UFAR)  
-Faculty of Informatics and Mathematics  
-Project S5 | 2026–2027
+We built a Python application to study rental asking prices in Yerevan and compare an advertised rent with a model estimate. The new version adds an ontology, geographic value tiers, uncertainty estimates, an index, suspicious-ad flags, a review queue, automated inventory processing and a FastAPI REST service.
+
+## Run the demo (no dataset download required)
+
+Use Python 3.12 and run these commands from the project root:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app/main.py
+```
+
+The bundled demo model and database contain **only synthetic data**. On a fresh clone the four new pages can run without the Kaggle CSV. They do not represent current rental prices. To regenerate the demo, run `python -m rentwise.jobs bootstrap-demo --weeks 8 --retrain`.
+
+For the coordinate REST API, open a second terminal, activate the same environment and run:
+
+```bash
+python -m uvicorn api.main:app --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000/docs to use Swagger; see `docs/DEFENSE_GUIDE.md`. The Streamlit UI and REST API are separate services. The previously deployed v1 URL is not evidence that v2 has been deployed.
+
+To resolve demo review items, set your own secret in the terminal before starting either service: `export RENTWISE_API_KEY='your-private-key'`. Enter the same key in the review page or the API's X-API-Key header. With no key configured, reviews are read-only. Real listing details are protected by that key. Do not commit it.
+
+## Reproduce the historical experiments
+
+Download the original apartment-rent CSV from https://www.kaggle.com/datasets/molchoun/real-estate-data-armenia and respect its license (see `data/DATA_LICENSE.md`). Place `apartments_for_rent.csv` under `data/`. Then run:
+
+```bash
+python preprocessing/clean_data.py
+python preprocessing/prepare_features.py
+python preprocessing/finalize_data.py
+python models/final_model.py
+python -m rentwise.train --csv data/final_rentals.csv
+python -m rentwise.jobs weekly --source csv
+python -m pytest -q
+```
+
+The real CSVs, historic database and real trained artifacts remain local and git-ignored. The CSV import creates a separate historical snapshot dated 2023-01-07, not current inventory. Real model and real inventory are preferred locally when both exist. Restart Streamlit and the API when changing artifacts. To explicitly use the demo or the historical files, configure both `RENTWISE_DB` and `RENTWISE_MODEL` together before starting either service.
+
+### Real-data results (reproduced in this revision)
+
+13,218 observations (November 2022–January 2023); 10,567 training and 2,651 held-out observations.
+
+| Candidate | Grouped CV MAE (AMD) | Holdout MAE (AMD) | Holdout R² |
+|---|---:|---:|---:|
+| Address-string Ridge benchmark | 76,466 | 76,961 | 0.4390 |
+| Geo-feature Ridge | 81,182 | 82,102 | 0.3744 |
+| Geo-feature histogram gradient boosting (selected for coordinate API) | 78,976 | 80,016 | 0.4007 |
+
+The address-string benchmark is not eligible for the coordinate-only endpoint because an exact address is not an input. Only 14.24% of the historical listings matched a district; no GPS coordinates are provided. The selected geo-compatible model works at district resolution, not street or building resolution. Its holdout RMSE was 112,407 AMD, and the nominal 90% residual-calibrated prediction interval covered 89.63% of the holdout. These are historical evaluation results, not current-market accuracy. See `docs/geo_model_metrics.json` for full metrics and `docs/geo_model_metrics.DEMO.json` for separate synthetic results.
+
+## Requirements and limitations
+
+- Listing parser works on supplied fixture HTML and saved pages. Selectors need adjustment and verification against an authorized real source; no live List.am harvest was verified.
+- The ontology uses approximate landmarks and nearest-district/centroid heuristics, not official boundaries. OSM refresh is optional and was not run in this revision.
+- The price index updates after each successful pipeline run. The included demo has eight simulated weekly snapshots. The historical dataset yields one retrospective snapshot.
+- Fraud scores are heuristic risk indicators, not calibrated fraud probabilities, proof of crime, or legal findings of predatory pricing. A reviewer decides. No labeled real fraud data were available.
+- The weekly GitHub Actions workflow runs an **offline simulation**. Actual live scheduling is configured separately on a private server using `deploy/crontab` / `rentwise.scheduler` only once an authorized source, tested selectors and a real model are available. It has not been activated here.
+- 83 v2 tests plus 28 original tests passed with local historical artifacts (111 total); a fresh clone without the original data skips the 28 legacy tests.
+- The 90% interval uses out-of-fold residual calibration, not a formal split-conformal guarantee; the AMD scale is a first-order approximation of log-rent residual scale.
+
+The implementation and remaining gaps are listed in `docs/REQUIREMENTS_TRACEABILITY.md`. The original project description is preserved below.
+
+---
+
+# Original project description (v1)
 
 ## 1. About Our Project
 
@@ -18,7 +83,7 @@ Our idea was to use real rental data to study these differences and build an app
 
 ## 2. What Can Our Application Do?
 
-Our application has three main pages.
+The original (v1) application has three main pages; v2 adds four more (see the top of this file).
 
 ### Price Estimator
 

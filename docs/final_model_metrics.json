@@ -3,10 +3,10 @@
     "alpha": 10,
     "training_records": 10567,
     "testing_records": 2651,
-    "mae": 78635.787940009,
-    "rmse": 107800.86621934462,
-    "r2": 0.44878298207263956,
-    "median_absolute_error": 60415.283396466286,
+    "mae": 78635.78477991362,
+    "rmse": 107800.8631217601,
+    "r2": 0.4487830137503308,
+    "median_absolute_error": 60415.30877589714,
     "data_period": "November 2022 - January 2023",
     "evaluation": "Previously inspected grouped holdout"
 }

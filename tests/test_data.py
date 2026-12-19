@@ -4,6 +4,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+pytestmark = pytest.mark.skipif(
+    not (ROOT / "data" / "final_rentals.csv").exists(),
+    reason="original dataset / Ridge model are git-ignored; build them with the preprocessing scripts",
+)
+
 
 @pytest.fixture(scope="module")
 def data():
