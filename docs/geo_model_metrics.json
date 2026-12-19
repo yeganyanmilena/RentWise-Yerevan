@@ -1,0 +1,174 @@
+{
+  "ridge_legacy_no_geo": {
+    "cv": {
+      "mae": 76465.77360610451,
+      "rmse": 122767.44961768291,
+      "r2": 0.44656530079533663,
+      "median_ae": 56617.23220426735,
+      "mape": 0.22821318264760238
+    },
+    "test": {
+      "mae": 76961.42260098577,
+      "rmse": 108757.57495663322,
+      "r2": 0.43895571015596635,
+      "median_ae": 55874.350063931604,
+      "mape": 0.22626962414802773
+    }
+  },
+  "ridge_geo": {
+    "cv": {
+      "mae": 81181.83750456806,
+      "rmse": 127320.36139301384,
+      "r2": 0.40475515544785223,
+      "median_ae": 60622.06127852757,
+      "mape": 0.2433907689884116
+    },
+    "test": {
+      "mae": 82102.31742058985,
+      "rmse": 114848.37338108533,
+      "r2": 0.37435523755150746,
+      "median_ae": 61744.37911988399,
+      "mape": 0.2401803489925926
+    }
+  },
+  "hist_gradient_boosting_geo": {
+    "cv": {
+      "mae": 78975.96857979582,
+      "rmse": 130397.65514363053,
+      "r2": 0.3756336613884006,
+      "median_ae": 58647.968064340064,
+      "mape": 0.23164598195868555
+    },
+    "test": {
+      "mae": 80015.97026238771,
+      "rmse": 112407.3475514201,
+      "r2": 0.40066793159814407,
+      "median_ae": 58669.677657438384,
+      "mape": 0.23202226580390373
+    }
+  },
+  "uncertainty": {
+    "nominal_coverage": 0.9,
+    "empirical_test_coverage": 0.8962655601659751,
+    "conformal_q": 1.7036255277255214,
+    "sigma_global_log": 0.2658727625384741,
+    "sigma_local_min": 0.22311134432892596,
+    "sigma_local_max": 0.32843117509914116,
+    "z_std_on_test": 1.1117079282751685,
+    "share_abs_z_gt_2_on_test": 0.060731799321010936
+  },
+  "permutation_importance": [
+    {
+      "feature": "renovation",
+      "importance": 0.04306379506055486,
+      "std": 0.0015886382363754475
+    },
+    {
+      "feature": "floor_area",
+      "importance": 0.028417560954513747,
+      "std": 0.0009918714236983718
+    },
+    {
+      "feature": "construction_type",
+      "importance": 0.00928083092809393,
+      "std": 0.0005335111023629608
+    },
+    {
+      "feature": "balcony",
+      "importance": 0.004996347047614258,
+      "std": 0.0007142022863093229
+    },
+    {
+      "feature": "floors_in_the_building",
+      "importance": 0.004976289141883999,
+      "std": 0.0007080879778163504
+    },
+    {
+      "feature": "number_of_rooms",
+      "importance": 0.004606396611638824,
+      "std": 0.0008100413789736674
+    },
+    {
+      "feature": "elevator",
+      "importance": 0.0038257535255669718,
+      "std": 0.0005890228243963186
+    },
+    {
+      "feature": "dist_centre_km",
+      "importance": 0.003595708100147016,
+      "std": 0.000617084711850463
+    },
+    {
+      "feature": "ceiling_height",
+      "importance": 0.003514301824538696,
+      "std": 0.0006141505063192684
+    },
+    {
+      "feature": "furniture",
+      "importance": 0.0034527634080927794,
+      "std": 0.0004936495247907465
+    },
+    {
+      "feature": "floor",
+      "importance": 0.002139345287108241,
+      "std": 0.0006364933788469095
+    },
+    {
+      "feature": "new_construction",
+      "importance": 0.001937319390811576,
+      "std": 0.0001354458824842203
+    },
+    {
+      "feature": "dist_metro_km",
+      "importance": 0.0017383058166990928,
+      "std": 0.00038552525537082535
+    },
+    {
+      "feature": "geo_district",
+      "importance": 0.0010988476761480625,
+      "std": 0.00019394457734769804
+    },
+    {
+      "feature": "dist_university_km",
+      "importance": 2.5345753456856858e-05,
+      "std": 3.671163571552432e-05
+    },
+    {
+      "feature": "n_university_2km",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "tier_rank",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "n_metro_1km",
+      "importance": -5.27503535903362e-05,
+      "std": 1.7356513359037657e-05
+    },
+    {
+      "feature": "number_of_bathrooms",
+      "importance": -0.00011754291093193925,
+      "std": 9.20425542797679e-05
+    }
+  ],
+  "selected": "hist_gradient_boosting_geo",
+  "n_rows": 13218,
+  "n_train": 10567,
+  "n_test": 2651,
+  "resolution": "district",
+  "geo_coverage": 0.1423816008473294,
+  "data_source": "real:final_rentals.csv",
+  "tier_baseline_ppm2": {
+    "0": 2000.0,
+    "1": 4310.3448275862065,
+    "2": 5375.0,
+    "3": 6961.538461538461
+  },
+  "trained_at": "2026-12-19T09:57:46Z",
+  "poi_precision": "approximate",
+  "model_version": 2,
+  "note": "Grouped holdout; coordinate-compatible candidate chosen by grouped CV. Address-string Ridge benchmark is not eligible for the coordinate-only endpoint. OOF residual-calibrated intervals are empirically checked, not guaranteed."
+}

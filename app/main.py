@@ -5,10 +5,13 @@ import numpy as np
 import joblib
 import json
 import plotly.express as px
+import sys
 
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))   # lets the app import `rentwise` and `app.views`
 
 # ==========================================
 # PAGE CONFIGURATION
@@ -54,10 +57,23 @@ def load_importance():
     )
 
 
-df = load_data()
-model = load_model()
-metrics = load_metrics()
-importance = load_importance()
+# The original (v1) pages need the dataset + Ridge model, which are git-ignored.
+# If they are missing the app still starts and offers the v2 pages.
+try:
+    df = load_data()
+    model = load_model()
+    metrics = load_metrics()
+    importance = load_importance()
+    LEGACY_OK = True
+except FileNotFoundError:
+    LEGACY_OK = False
+
+V2_PAGES = [
+    "Fair-Price Check",
+    "Price Index",
+    "Review Queue",
+    "Ontology Explorer",
+]
 
 # ==========================================
 # SIDEBAR
@@ -72,11 +88,8 @@ st.sidebar.caption(
 
 page = st.sidebar.radio(
     "Navigation",
-    [
-        "Price Estimator",
-        "Market Analytics",
-        "Methodology"
-    ]
+    (["Price Estimator", "Market Analytics", "Methodology"]
+     if LEGACY_OK else []) + V2_PAGES
 )
 
 st.sidebar.divider()
@@ -91,7 +104,18 @@ st.sidebar.caption(
 # PRICE ESTIMATOR
 # ==========================================
 
-if page == "Price Estimator":
+if page in V2_PAGES:
+
+    from app.views import fair_price, ontology_explorer, price_index, review_queue
+
+    {
+        "Fair-Price Check": fair_price.render,
+        "Price Index": price_index.render,
+        "Review Queue": review_queue.render,
+        "Ontology Explorer": ontology_explorer.render,
+    }[page]()
+
+elif page == "Price Estimator":
 
     st.title("Rental Price Estimator")
 

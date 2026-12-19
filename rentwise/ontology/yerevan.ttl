@@ -1,0 +1,72 @@
+@prefix rw:   <https://rentwise.am/ontology/yerevan#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix geo:  <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+
+# =====================================================================
+#  RentWise - Yerevan municipal real-estate ontology (TBox + tier model)
+#  Individuals (districts, metro stations, universities) are loaded from
+#  rentwise/data/yerevan_poi.json so coordinates can be refreshed from
+#  OpenStreetMap without touching the schema.
+# =====================================================================
+
+<https://rentwise.am/ontology/yerevan> a owl:Ontology ;
+    rdfs:label "Yerevan municipal real-estate ontology"@en ;
+    owl:versionInfo "1.0" ;
+    rdfs:comment "Classifies a rental property into a baseline value tier from its geographic proximity to metro nodes, the city centre and universities."@en .
+
+# ------------------------------ classes ------------------------------
+rw:Place            a owl:Class ; rdfs:label "Place"@en .
+rw:District         a owl:Class ; rdfs:subClassOf rw:Place ; rdfs:label "Administrative district"@en .
+rw:PointOfInterest  a owl:Class ; rdfs:subClassOf rw:Place ; rdfs:label "Point of interest"@en .
+rw:MetroStation     a owl:Class ; rdfs:subClassOf rw:PointOfInterest ; rdfs:label "Metro station"@en .
+rw:University       a owl:Class ; rdfs:subClassOf rw:PointOfInterest ; rdfs:label "University"@en .
+rw:CityCentre       a owl:Class ; rdfs:subClassOf rw:PointOfInterest ; rdfs:label "City centre"@en .
+
+rw:Property         a owl:Class ; rdfs:label "Rental property / query point"@en .
+
+# Defined classes (inferred by SPARQL rules; threshold stored as maxDistanceKm)
+rw:MetroAccessible  a owl:Class ; rdfs:subClassOf rw:Property ;
+    rdfs:label "Metro-accessible property"@en ;
+    rdfs:comment "Property whose nearest metro station is within maxDistanceKm."@en ;
+    rw:maxDistanceKm "0.8"^^xsd:decimal .
+
+rw:CentralLocation  a owl:Class ; rdfs:subClassOf rw:Property ;
+    rdfs:label "Central location"@en ;
+    rdfs:comment "Property within maxDistanceKm of the city centre."@en ;
+    rw:maxDistanceKm "2.5"^^xsd:decimal .
+
+rw:UniversityHub    a owl:Class ; rdfs:subClassOf rw:Property ;
+    rdfs:label "University hub"@en ;
+    rdfs:comment "Property within maxDistanceKm of at least one university."@en ;
+    rw:maxDistanceKm "1.2"^^xsd:decimal .
+
+rw:CityWide         a owl:Class ; rdfs:subClassOf rw:Property ;
+    rdfs:label "Inner-city property"@en ;
+    rdfs:comment "Property within maxDistanceKm of the city centre (inner city ring)."@en ;
+    rw:maxDistanceKm "7.0"^^xsd:decimal .
+
+# --------------------------- value tiers ------------------------------
+rw:ValueTier a owl:Class ; rdfs:label "Baseline property value tier"@en .
+
+rw:TierPremium    a rw:ValueTier ; rdfs:label "Premium"@en    ; rw:tierRank 3 ;
+    rdfs:comment "CentralLocation AND MetroAccessible"@en .
+rw:TierHigh       a rw:ValueTier ; rdfs:label "High"@en       ; rw:tierRank 2 ;
+    rdfs:comment "(MetroAccessible OR CentralLocation OR UniversityHub) and not Premium"@en .
+rw:TierStandard   a rw:ValueTier ; rdfs:label "Standard"@en   ; rw:tierRank 1 ;
+    rdfs:comment "CityWide and none of the above"@en .
+rw:TierPeripheral a rw:ValueTier ; rdfs:label "Peripheral"@en ; rw:tierRank 0 ;
+    rdfs:comment "Everything else"@en .
+
+# ---------------------------- properties ------------------------------
+rw:locatedIn            a owl:ObjectProperty   ; rdfs:domain rw:Property ; rdfs:range rw:District .
+rw:nearestMetro         a owl:ObjectProperty   ; rdfs:domain rw:Property ; rdfs:range rw:MetroStation .
+rw:nearestUniversity    a owl:ObjectProperty   ; rdfs:domain rw:Property ; rdfs:range rw:University .
+rw:hasValueTier         a owl:ObjectProperty   ; rdfs:domain rw:Property ; rdfs:range rw:ValueTier .
+rw:distToCentreKm       a owl:DatatypeProperty ; rdfs:domain rw:Property ; rdfs:range xsd:decimal .
+rw:distToMetroKm        a owl:DatatypeProperty ; rdfs:domain rw:Property ; rdfs:range xsd:decimal .
+rw:distToUniversityKm   a owl:DatatypeProperty ; rdfs:domain rw:Property ; rdfs:range xsd:decimal .
+rw:maxDistanceKm        a owl:DatatypeProperty ; rdfs:range xsd:decimal .
+rw:tierRank             a owl:DatatypeProperty ; rdfs:domain rw:ValueTier ; rdfs:range xsd:integer .

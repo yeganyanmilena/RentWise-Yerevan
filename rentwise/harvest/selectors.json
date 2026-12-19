@@ -1,0 +1,26 @@
+{
+  "_note": "ILLUSTRATIVE selectors. They match tests/fixtures/listing_page.html. Inspect the live page (browser DevTools) and adapt before harvesting real data. '||' separates fallback selectors.",
+  "card": "div.listing-card",
+  "fields": {
+    "external_id":  {"selector": "a.card-link", "attr": "href", "regex": "/item/(\\d+)"},
+    "url":          {"selector": "a.card-link", "attr": "href"},
+    "title":        {"selector": ".card-title"},
+    "price":        {"selector": ".card-price"},
+    "location":     {"selector": ".card-location"},
+    "description":  {"selector": ".card-desc"},
+    "contact":      {"selector": ".card-contact", "attr": "data-contact"},
+    "area":         {"selector": ".attr-area"},
+    "rooms":        {"selector": ".attr-rooms"},
+    "bathrooms":    {"selector": ".attr-baths"},
+    "floor":        {"selector": ".attr-floor"},
+    "elevator":     {"selector": ".attr-elevator"},
+    "new_construction": {"selector": ".attr-new"},
+    "construction_type": {"selector": ".attr-building"},
+    "balcony":      {"selector": ".attr-balcony"},
+    "furniture":    {"selector": ".attr-furniture"},
+    "renovation":   {"selector": ".attr-renovation"},
+    "lat":          {"selector": "[data-lat]", "attr": "data-lat"},
+    "lon":          {"selector": "[data-lon]", "attr": "data-lon"}
+  },
+  "pagination": {"url_template": "{base}?page={page}", "start": 1}
+}

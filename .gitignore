@@ -230,3 +230,11 @@ docs/data_profile.txt
 
 # Generated model artifacts
 models/*.joblib
+data/*.db
+data/*.db-wal
+data/*.db-shm
+logs/*.log
+
+# Only explicitly synthetic demo artifacts may be committed.
+!data/rentwise_demo.db
+!models/rentwise_geo_model.DEMO.joblib

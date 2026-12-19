@@ -1,0 +1,24 @@
+name: Weekly demo pipeline
+# Offline engineering demonstration. Run actual authorized live harvest on a
+# private server using deploy/crontab; never upload real listings to Actions.
+on:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+jobs:
+  weekly-demo:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - name: Simulate weekly harvest, expiry, scoring, index and review
+        run: python -m rentwise.jobs bootstrap-demo --weeks 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-demo-database
+          path: data/rentwise_demo.db
