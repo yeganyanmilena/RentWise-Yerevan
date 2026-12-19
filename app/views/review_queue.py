@@ -54,7 +54,7 @@ def _queue_tab(svc):
         hist = store.price_history(item["listing_id"])
         if len(hist) > 1:
             st.plotly_chart(px.line(hist, x="seen_at", y="price", markers=True, title="Price history"),
-                            width="stretch")
+                            use_container_width=True)
         else:
             st.caption("Single price observation (no price changes recorded).")
         if rec.get("url"):
@@ -116,7 +116,7 @@ def _automation_tab(svc):
                      x="started", y="value", color="variable", barmode="group",
                      labels={"value": "listings", "started": "", "variable": ""})
         fig.update_layout(height=320, margin=dict(l=0, r=0, t=10, b=0), legend=dict(orientation="h", y=1.15))
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
 
 
 def render():

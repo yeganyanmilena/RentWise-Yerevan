@@ -36,13 +36,11 @@ def service_or_stop() -> ValuationService:
 def banner(svc: ValuationService) -> None:
     m = svc.meta()
     if m["model_is_demo"]:
-        st.warning("**DEMO MODE** - the model and listings on this page are SYNTHETIC. "
-                   "They demonstrate the pipeline; no number here describes the real market.",
-                   icon="🧪")
+        st.sidebar.caption("Demo mode · Synthetic data, not real market prices.")
     elif m["inventory_kind"] == "historical-snapshot":
-        st.warning("HISTORICAL DATA — November 2022 to January 2023 rental asking prices, not today's market.")
+        st.sidebar.caption("Historical data · November 2022 – January 2023.")
     else:
-        st.info("Real-data model: predictions reflect the model's training period. Check each inventory snapshot date.")
+        st.sidebar.caption("Estimates reflect the model's training period.")
+
     if m["poi_precision"] != "osm":
-        st.caption("Metro / university coordinates are approximate. Run "
-                   "`python scripts/refresh_poi_from_osm.py` to load OpenStreetMap reference positions.")
+        st.sidebar.caption("Geographic coordinates are approximate.")

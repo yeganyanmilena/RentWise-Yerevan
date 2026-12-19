@@ -54,7 +54,7 @@ def render():
         if metric == "qa_index":
             fig.add_hline(y=100, line_dash="dot", line_color="#64748B")
         fig.update_layout(height=420, margin=dict(l=0, r=0, t=10, b=0), legend=dict(orientation="h", y=1.1))
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
 
     st.subheader("Latest snapshot by district")
     latest = hist[(hist.scope == "district") & (hist.snapshot_date == hist.snapshot_date.max())].copy()
@@ -72,7 +72,7 @@ def render():
                              color_continuous_scale="Viridis", zoom=10.6, map_style=MAP_STYLE,
                              labels={"median_ppm2": "AMD/m²"})
         fig.update_layout(height=430, margin=dict(l=0, r=0, t=0, b=0))
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
 
     with st.expander("How the index is built"):
         st.markdown("""

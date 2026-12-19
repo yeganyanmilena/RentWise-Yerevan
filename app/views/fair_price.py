@@ -156,7 +156,7 @@ def render():
                 else:
                     st.success("No fraud or predatory-pricing traits detected.")
         st.plotly_chart(_bell(res["fair_price_amd"], res["std_dev_log"], res.get("advertised_price_amd")),
-                        width="stretch")
+                        use_container_width=True)
 
         lm = res["local_market"]
         if lm.get("n"):
@@ -170,4 +170,4 @@ def render():
                    f"trained on: {res['model']['trained_on']}")
 
     stamp = svc.model.metrics.get("trained_at", "")
-    st.plotly_chart(_map(svc, lat, lon, show_surface, stamp), width="stretch")
+    st.plotly_chart(_map(svc, lat, lon, show_surface, stamp), use_container_width=True)

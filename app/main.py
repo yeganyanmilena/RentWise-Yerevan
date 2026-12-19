@@ -388,7 +388,7 @@ elif page == "Price Estimator":
 
                     st.plotly_chart(
                         fig,
-                        width="stretch"
+                        use_container_width=True
                     )
 
                     if abs(difference) <= metrics["mae"]:
@@ -542,7 +542,7 @@ elif page == "Market Analytics":
 
             st.plotly_chart(
                 fig,
-                width="stretch"
+                use_container_width=True
             )
 
         with c2:
@@ -563,7 +563,7 @@ elif page == "Market Analytics":
 
             st.plotly_chart(
                 fig,
-                width="stretch"
+                use_container_width=True
             )
 
         c1, c2 = st.columns(2)
@@ -586,7 +586,7 @@ elif page == "Market Analytics":
 
             st.plotly_chart(
                 fig,
-                width="stretch"
+                use_container_width=True
             )
 
         with c2:
@@ -614,7 +614,7 @@ elif page == "Market Analytics":
 
             st.plotly_chart(
                 fig,
-                width="stretch"
+                use_container_width=True
             )
 
         st.subheader("Rental prices by location")
@@ -656,7 +656,7 @@ elif page == "Market Analytics":
 
             st.plotly_chart(
                 fig,
-                width="stretch"
+                use_container_width=True
             )
 
             st.caption(
@@ -777,7 +777,7 @@ elif page == "Methodology":
 
     st.plotly_chart(
         fig,
-        width="stretch"
+        use_container_width=True
     )
 
     st.caption(

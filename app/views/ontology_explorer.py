@@ -56,7 +56,7 @@ def render():
             fig.add_trace(go.Scattermap(lat=d.lat, lon=d.lon, mode="markers", name=kind, text=d.name,
                                         hoverinfo="text", marker=dict(size=9, color=color)))
         fig.update_layout(height=520, margin=dict(l=0, r=0, t=0, b=0), legend=dict(orientation="h", y=1.03))
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
         share = g.tier.value_counts(normalize=True).mul(100).round(1)
         st.write("Share of the mapped city area: " + " · ".join(f"**{k}** {v}%" for k, v in share.items()))
 
