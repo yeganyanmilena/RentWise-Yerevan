@@ -44,3 +44,6 @@ def banner(svc: ValuationService) -> None:
 
     if m["poi_precision"] != "osm":
         st.sidebar.caption("Geographic coordinates are approximate.")
+
+    else:
+        st.sidebar.caption("Metro and university data: [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). District centers are approximate.")

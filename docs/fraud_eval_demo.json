@@ -2,8 +2,8 @@
   "n_listings": 741,
   "n_injected_fraud": 21,
   "recall_overall": 0.8571428571428571,
-  "precision_overall": 0.6206896551724138,
-  "false_positive_rate_on_clean_ads": 0.015277777777777777,
+  "precision_overall": 0.6428571428571429,
+  "false_positive_rate_on_clean_ads": 0.013888888888888888,
   "recall_by_type": {
     "bait": 1.0,
     "duplicate_scam": 1.0,
