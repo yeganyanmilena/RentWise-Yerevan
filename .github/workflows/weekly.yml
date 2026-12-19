@@ -22,3 +22,15 @@ jobs:
         with:
           name: synthetic-demo-database
           path: data/rentwise_demo.db
+  weekly-public-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Fetch public aggregate rent statistics
+        run: python -m rentwise.market_reference --out public-market-reference.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-market-reference
+          path: public-market-reference.json

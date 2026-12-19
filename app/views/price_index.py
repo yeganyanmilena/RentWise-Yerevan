@@ -8,15 +8,53 @@ import streamlit as st
 from app import views
 from app.views.common import MAP_STYLE, TIER_COLORS, banner, service_or_stop
 from rentwise import index as index_mod
+from rentwise.market_reference import load_reference, SOURCE_PAGE
+
+
+@st.cache_data(ttl=21600, show_spinner=False)
+def _reference():
+    return load_reference()
+
+
+def _render_recent():
+    st.subheader("Recent real market reference")
+    ref = _reference()
+    rows = pd.DataFrame(ref.records)
+    st.caption(f"Source: YerevanEstate · {ref.month} · Median advertised monthly rents in USD")
+    st.caption("Publisher data retrieved online." if ref.mode == "publisher" else ref.detail)
+    st.markdown("[Data source and methodology](https://www.yerevanestate.am/en/press) · CC BY 4.0")
+    room = st.selectbox("Room group", ["1", "2", "3", "4+"], index=1,
+                        key="reference_rooms")
+    current = rows[(rows.rooms == room) & rows.median_rent_usd_month.notna()]
+    city = current[current.district == "yerevan"]
+    if not city.empty:
+        st.metric("Yerevan median advertised rent", f"USD {city.iloc[0].median_rent_usd_month:,.0f}")
+    districts = current[current.district != "yerevan"].sort_values("median_rent_usd_month")
+    if districts.empty:
+        st.info("No published district medians for this room group.")
+    else:
+        fig = px.bar(districts, x="median_rent_usd_month", y="district_en",
+                     orientation="h", labels={"median_rent_usd_month": "Monthly median rent (USD)",
+                                               "district_en": "District"})
+        fig.update_layout(height=430, margin=dict(l=0, r=0, t=10, b=0))
+        st.plotly_chart(fig, use_container_width=True)
+        st.dataframe(districts[["district_en", "median_rent_usd_month"]]
+                     .rename(columns={"district_en": "District", "median_rent_usd_month": "USD/month"}),
+                     hide_index=True, width="stretch")
+    st.caption("District groups without published medians are omitted. These aggregate statistics are "
+               "not used to train or update the individual-property model below.")
 
 
 def render():
     svc = service_or_stop()
     st.title("Neighbourhood Price Index")
-    st.write("Recomputed after every weekly harvest from the **active** listings. Listings flagged as "
-             "high-risk by the fraud engine are excluded, to reduce the influence of suspicious ads.")
     banner(svc)
-
+    _render_recent()
+    st.divider()
+    st.subheader("RentWise inventory index")
+    st.caption("Synthetic demonstration of the weekly pipeline." if svc.model.is_demo else
+               "Index calculated from the selected RentWise inventory; check snapshot dates.")
+    st.write("Recomputed after each successful pipeline run. High-risk listings are excluded.")
     hist = svc.store.snapshots()
     if hist.empty:
         st.info("No snapshots yet - run `python -m rentwise.jobs weekly` (or `bootstrap-demo`).")

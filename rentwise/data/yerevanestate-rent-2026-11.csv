@@ -1,0 +1,46 @@
+﻿# Source: YerevanEstate (https://www.yerevanestate.am), CC BY 4.0. Asking prices in listings, not sale prices.
+district,district_en,month,rooms,median_rent_usd_month
+ajapnyak,Ajapnyak,2026-11,1,650
+ajapnyak,Ajapnyak,2026-11,2,921
+ajapnyak,Ajapnyak,2026-11,3,1044
+ajapnyak,Ajapnyak,2026-11,4+,1332
+arabkir,Arabkir,2026-11,1,803
+arabkir,Arabkir,2026-11,2,1006
+arabkir,Arabkir,2026-11,3,1245
+arabkir,Arabkir,2026-11,4+,1592
+avan,Avan,2026-11,1,662
+avan,Avan,2026-11,2,804
+avan,Avan,2026-11,3,961
+avan,Avan,2026-11,4+,1116
+davtashen,Davtashen,2026-11,1,668
+davtashen,Davtashen,2026-11,2,939
+davtashen,Davtashen,2026-11,3,1118
+davtashen,Davtashen,2026-11,4+,1362
+erebuni,Erebuni,2026-11,1,586
+erebuni,Erebuni,2026-11,2,757
+erebuni,Erebuni,2026-11,3,901
+erebuni,Erebuni,2026-11,4+,951
+kanaker-zeytun,Kanaker-Zeytun,2026-11,1,665
+kanaker-zeytun,Kanaker-Zeytun,2026-11,2,931
+kanaker-zeytun,Kanaker-Zeytun,2026-11,3,1085
+kanaker-zeytun,Kanaker-Zeytun,2026-11,4+,1557
+kentron,Kentron,2026-11,1,913
+kentron,Kentron,2026-11,2,1258
+kentron,Kentron,2026-11,3,1763
+kentron,Kentron,2026-11,4+,2792
+malatia-sebastia,Malatia-Sebastia,2026-11,1,640
+malatia-sebastia,Malatia-Sebastia,2026-11,2,968
+malatia-sebastia,Malatia-Sebastia,2026-11,3,1063
+malatia-sebastia,Malatia-Sebastia,2026-11,4+,1220
+nor-nork,Nor Nork,2026-11,1,631
+nor-nork,Nor Nork,2026-11,2,778
+nor-nork,Nor Nork,2026-11,3,914
+nor-nork,Nor Nork,2026-11,4+,1071
+nork-marash,Nork-Marash,2026-11,1,
+nork-marash,Nork-Marash,2026-11,2,955
+nork-marash,Nork-Marash,2026-11,3,1097
+nork-marash,Nork-Marash,2026-11,4+,
+yerevan,Yerevan,2026-11,1,782
+yerevan,Yerevan,2026-11,2,1034
+yerevan,Yerevan,2026-11,3,1274
+yerevan,Yerevan,2026-11,4+,2203
