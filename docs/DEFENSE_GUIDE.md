@@ -20,7 +20,7 @@ Prepare once: `python -m rentwise.jobs bootstrap-demo` (or your real data - see 
 4. **Price Index.** District lines, WoW change, note "high-risk flagged ads are excluded from the index".
 5. **Review Queue.** Open an item, show price history and flags, enter the configured reviewer access key, then resolve a synthetic item. Then the *Weekly automation* tab:
    run history, expired / purged / queued per run. Show `deploy/crontab` and `.github/workflows/weekly.yml`.
-6. Finish with `pytest -q` (83 v2 tests; 28 original tests when artifacts are present) and `docs/REQUIREMENTS_TRACEABILITY.md`.
+6. Finish with `pytest -q` (89 v2 tests; 28 original tests when artifacts are present) and `docs/REQUIREMENTS_TRACEABILITY.md`.
 
 ## 3. Architecture in one picture
 See `docs/diagrams/architecture_v2.md` (Mermaid). Layers: **Knowledge** (ontology) -> **Data** (harvest, SQLite) ->
@@ -85,4 +85,4 @@ away from 100 is itself a signal that the model's baseline is ageing.
 
 
 ## Reproduced historical results
-See README and geo_model_metrics.json: 13,218 records, district match 14.24%, selected histogram gradient boosting (coordinate-compatible), holdout MAE 80,016 AMD, RMSE 112,407 AMD, R² 0.4007, nominal 90% interval empirical coverage 89.63%. Address-string Ridge benchmark had lower MAE but requires a text address. Do not claim geo features improved prediction on this real dataset. Real-world fraud accuracy is unknown.
+See README and geo_model_metrics.json: 13,218 records, district match 14.24%, selected histogram gradient boosting (coordinate-compatible), holdout MAE 80,016 AMD, RMSE 112,407 AMD, R² 0.4007, nominal 90% interval empirical coverage 89.21%. Address-string Ridge benchmark had lower MAE but requires a text address. Do not claim geo features improved prediction on this real dataset. Real-world fraud accuracy is unknown.

@@ -49,11 +49,11 @@ The real CSVs, historic database and real trained artifacts remain local and git
 
 | Candidate | Grouped CV MAE (AMD) | Holdout MAE (AMD) | Holdout R² |
 |---|---:|---:|---:|
-| Address-string Ridge benchmark | 76,466 | 76,961 | 0.4390 |
-| Geo-feature Ridge | 81,182 | 82,102 | 0.3744 |
-| Geo-feature histogram gradient boosting (selected for coordinate API) | 78,976 | 80,016 | 0.4007 |
+| Address-string Ridge benchmark | 76,618 | 76,961 | 0.4390 |
+| Geo-feature Ridge | 81,121 | 82,102 | 0.3744 |
+| Geo-feature histogram gradient boosting (selected for coordinate API) | 78,647 | 80,016 | 0.4007 |
 
-The address-string benchmark is not eligible for the coordinate-only endpoint because an exact address is not an input. Only 14.24% of the historical listings matched a district; no GPS coordinates are provided. The selected geo-compatible model works at district resolution, not street or building resolution. Its holdout RMSE was 112,407 AMD, and the nominal 90% residual-calibrated prediction interval covered 89.63% of the holdout. These are historical evaluation results, not current-market accuracy. See `docs/geo_model_metrics.json` for full metrics and `docs/geo_model_metrics.DEMO.json` for separate synthetic results.
+The address-string benchmark is not eligible for the coordinate-only endpoint because an exact address is not an input. Only 14.24% of the historical listings matched a district; no GPS coordinates are provided. The selected geo-compatible model works at district resolution, not street or building resolution. Its holdout RMSE was 112,407 AMD, and the nominal 90% residual-calibrated prediction interval covered 89.21% of the holdout. These are historical evaluation results, not current-market accuracy. See `docs/geo_model_metrics.json` for full metrics and `docs/geo_model_metrics.DEMO.json` for separate synthetic results.
 
 ## Requirements and limitations
 
@@ -62,7 +62,7 @@ The address-string benchmark is not eligible for the coordinate-only endpoint be
 - The price index updates after each successful pipeline run. The included demo has eight simulated weekly snapshots. The historical dataset yields one retrospective snapshot.
 - Fraud scores are heuristic risk indicators, not calibrated fraud probabilities, proof of crime, or legal findings of predatory pricing. A reviewer decides. No labeled real fraud data were available.
 - The weekly GitHub Actions workflow runs an **offline simulation**. Actual live scheduling is configured separately on a private server using `deploy/crontab` / `rentwise.scheduler` only once an authorized source, tested selectors and a real model are available. It has not been activated here.
-- 83 v2 tests plus 28 original tests passed with local historical artifacts (111 total); a fresh clone without the original data skips the 28 legacy tests.
+- 89 v2 tests plus 28 original tests passed with local historical artifacts (117 total); a fresh clone without the original data skips the 28 legacy tests.
 - The 90% interval uses out-of-fold residual calibration, not a formal split-conformal guarantee; the AMD scale is a first-order approximation of log-rent residual scale.
 
 The implementation and remaining gaps are listed in `docs/REQUIREMENTS_TRACEABILITY.md`. The original project description is preserved below.
@@ -559,3 +559,13 @@ Academic Year 2026–2027
 RentWise Yerevan was developed for educational purposes. Our goal was to understand the rental housing market using data and create a practical application based on what we learned.
 
 The application should not be used as a professional property valuation tool.
+
+## Latest updates — December 19, 2026
+
+- Live retrieval of published rental statistics from YerevanEstate.
+- Weekly scheduled retrieval of public market statistics.
+- OpenStreetMap data for 10 metro stations and 41 universities.
+- Retrained geographical models.
+- 117 automated tests passed.
+
+Individual live listing collection remains unverified.
